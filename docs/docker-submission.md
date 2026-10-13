@@ -22,7 +22,9 @@ Image tags alone are rejected. No registration service is included in this SDK.
 - The root filesystem is read-only. Use /tmp for temporary files/cache; HOME and
   XDG_CACHE_HOME point there. /tmp is a bounded noexec tmpfs. No ports, host
   mounts, Docker socket, privileged mode, or elevated capabilities are supplied.
-- Observe config.players (4–8), config.decks (1–8), config.position_points, and
+- TechTatva 2026 fixes config.players=4 and config.decks=1. The generic
+  SDK/local evaluator supports broader values; in either case, observe
+  config.players, config.decks, config.position_points, and
   config.max_turns in initialize. Act observations contain the same game_config.
   Distinct deck copies may share rank/suit; select current card_ref values only.
   At most four cards can be placed, regardless of deck/player count.
@@ -36,7 +38,7 @@ Image tags alone are rejected. No registration service is included in this SDK.
 | org.triad-bluff.protocol | 1.0 | SDK wire protocol |
 | org.triad-bluff.runtime | 2 | Configurable event runtime contract |
 | org.triad-bluff.cpu | 1 | Requested CPU cores, positive finite number |
-| org.triad-bluff.ram-bytes | 4294967296 | RAM request |
+| org.triad-bluff.ram-bytes | 1073741824 | RAM request |
 | org.triad-bluff.scratch-bytes | 1073741824 | /tmp capacity request |
 | org.triad-bluff.gpu | false | Exactly true or false |
 | org.triad-bluff.gpu-bytes | 0 | Required GPU capacity, zero for CPU agents |
@@ -105,9 +107,8 @@ docker image inspect YOUR_REGISTRY/YOUR_TEAM:submission --format '{{json .RepoDi
 
 The GPU template accepts `AGENT_CPU`, `AGENT_RAM_BYTES`,
 `AGENT_SCRATCH_BYTES`, and `AGENT_GPU_BYTES` build arguments. Defaults remain one
-CPU core, 4 GiB RAM, 1 GiB scratch, and 8 GiB GPU memory for existing builds.
-An 8 GiB declaration may exceed a shared event's per-agent policy or available
-reservation capacity. Choose measured values that fit the published event policy.
+CPU core, 1 GiB RAM, 1 GiB scratch, and 1 GiB GPU memory.
+RAM and GPU requirements cannot exceed 1 GiB per agent. Choose measured values that fit the published event policy.
 For example, after profiling an image that fits 768 MiB RAM and 512 MiB GPU memory:
 
 ```sh
@@ -152,3 +153,10 @@ At the match deadline all seats use fallback to finish the engine outcome.
 The accepted scoring outcome is the normal placement/turn-cap result. Faults
 remain organizer diagnostics and are not shown to opponents. Infrastructure
 failures abort the attempt without accepting a score; an operator may resume.
+
+## Complete submission size
+
+The complete submission and final image must each fit 1.5 GiB. Check Git-selected
+source/assets and the built image using
+`python tools/check_submission_size.py --revision HEAD --image YOUR_IMAGE`.
+See [resource limits](resource-limits.md) for ignore rules, Git LFS, and exact bytes.

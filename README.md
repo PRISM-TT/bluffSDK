@@ -11,7 +11,8 @@ python tools/check_contract.py
 python src/agent.py
 ```
 
-The hook is `select_action(observation, agent_state) -> (action, checkpoint)`.
+Read the [rulebook](docs/rulebook.md) for gameplay. The hook is
+`select_action(observation, agent_state) -> (action, checkpoint)`.
 Use `place([...], rank)`, `challenge()`, and `accept()`. A placement's card count
 comes from the selected references. Checkpoints are optional JSON values capped
 at 1 MiB. See `docs/protocol.md`, `docs/quickstart.md`, and `docs/submission.md`.
@@ -20,6 +21,8 @@ For the event, submit a Linux/amd64 image by immutable repository@sha256 digest.
 Use [the Docker submission contract](docs/docker-submission.md), Dockerfile.cpu
 or Dockerfile.gpu, required resource labels, and USER 10000:10000. Read players,
 decks, and position rewards from initialize.config or observation.game_config.
+The TechTatva 2026 event uses four players and one deck; broader configuration
+support is for generic SDK/local-evaluator use.
 The organizer executes images offline against other submitted teams. GPU events
 can use exclusive or shared allocation. The GPU template accepts resource build
 arguments; GPU agents should honor `BLUFF_GPU_MEMORY_BYTES` before loading weights.
@@ -35,3 +38,9 @@ tools in `tools/`.
 Run `python3 tools/local_match.py --games 3` for protocol self-play without
 a separate evaluator checkout. See [local testing](docs/local-testing.md) for
 baselines, training, validation and snapshot provenance.
+
+## Participant resource limits
+
+RAM is limited to **1 GiB**, GPU VRAM to **1 GiB**, and the complete submission to
+**1.5 GiB**. Existing turn-limit scoring and timing rules remain unchanged.
+See [resource limits and the Git-aware size checker](docs/resource-limits.md).

@@ -27,13 +27,19 @@ test("eight-player, eight-deck lifecycle supports seat seven", () => {
       ruleset: "triad-bluff-v1", config: { max_turns: 2, players: 8, decks: 8 } },
     { ...envelope, type: "act", request_id: "a", observation, agent_state: { counter: 3 } },
     { ...envelope, type: "game_over", request_id: "d", outcome: {} },
+    { ...envelope, game_id: "next", type: "initialize", request_id: "i2", seat: 1,
+      ruleset: "triad-bluff-v1", config: { max_turns: 2, players: 8, decks: 8 } },
+    { ...envelope, game_id: "next", type: "act", request_id: "a2", observation, agent_state: null },
+    { ...envelope, game_id: "next", type: "game_over", request_id: "d2", outcome: {} },
   ];
   const result = spawnSync(process.execPath, ["dist/agent.js"], {
     input: messages.map(JSON.stringify).join("\n") + "\n", encoding: "utf8", timeout: 5000,
   });
   assert.equal(result.status, 0, result.stderr);
   const replies = result.stdout.trim().split("\n").map(JSON.parse);
-  assert.deepEqual(replies.map((r) => r.type), ["ready", "action", "done"]);
-  assert.deepEqual(replies.map((r) => r.request_id), ["i", "a", "d"]);
+  assert.deepEqual(replies.map((r) => r.type), ["ready", "action", "done", "ready", "action", "done"]);
+  assert.deepEqual(replies.map((r) => r.request_id), ["i", "a", "d", "i2", "a2", "d2"]);
   assert.deepEqual(replies[1].action.card_refs, ["h0"]);
+  assert.equal(replies[3].agent_state, null);
+  assert.equal(replies[4].agent_state, null);
 });

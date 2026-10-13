@@ -2,7 +2,7 @@
   "source_revision": "event-runtime-v2",
   "source": "Bluff/src/triad_bluff",
   "game": "triad-bluff-v1",
-  "protocol_sha256": "sha256:8f481ea6a45dbbd654d258aee1808f6f6e404f9f7dc24a3c3412a51a67508409",
+  "protocol_sha256": "sha256:e9324dd18ea3767801322b5fd0f16590f3e1b4f62c87148475a7ad339bdb72d7",
   "schema_sha256": {
     "act": "sha256:fcf44066cf661dd9a19d6a7d49aa8fa83e762ac6490ecc1b6257a1a51fe63f97",
     "action": "sha256:0d4cc05cc2009cc8821aac1c94e7be988170d830f66f1700aa3dd06f13a5daf8",
@@ -14,5 +14,6 @@
     "outcome": "sha256:9afe2b03363e210f0e0ec57739fd8439000e5c2255ec455b2ebfcd32d056f601",
     "player_action": "sha256:844f327b957c238ddeaa3169a9d1ecabcfc97c912a5fe535ee3efb0e2aecab09",
     "ready": "sha256:62cd4feada640f41c44f88724180d65b0f1df06025562898e11351afe6e7c84a"
-  }
+  },
+  "adapter_lifecycle": "warm-games-v1: game_over/done returns to initialize; stdin EOF ends execution"
 }

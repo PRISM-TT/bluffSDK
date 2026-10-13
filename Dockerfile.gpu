@@ -1,9 +1,9 @@
 # Install the participant's pinned CUDA-capable ML dependencies in requirements.txt.
 FROM python:3.11-slim
 ARG AGENT_CPU=1
-ARG AGENT_RAM_BYTES=4294967296
+ARG AGENT_RAM_BYTES=1073741824
 ARG AGENT_SCRATCH_BYTES=1073741824
-ARG AGENT_GPU_BYTES=8589934592
+ARG AGENT_GPU_BYTES=1073741824
 WORKDIR /app
 LABEL org.triad-bluff.protocol="1.0" org.triad-bluff.runtime="2" \
       org.triad-bluff.cpu="${AGENT_CPU}" org.triad-bluff.ram-bytes="${AGENT_RAM_BYTES}" \

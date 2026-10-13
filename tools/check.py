@@ -26,6 +26,8 @@ def check_agent() -> None:
     assert action["type"] == "action" and action["action"]["type"] == "place"
     done = send({"type":"game_over","protocol_version":"1.0","request_id":"g-d2","game_id":"g","outcome":{},"final_observation":obs})
     assert done == {"type":"done","request_id":"g-d2"}
+    ready_again = send({"type":"initialize","protocol_version":"1.0","request_id":"next-d0","game_id":"next","seat":1,"ruleset":"triad-bluff-v1","config":{"max_turns":5}})
+    assert ready_again["type"] == "ready" and ready_again.get("agent_state") is None
     proc.stdin.close()
     assert proc.wait(timeout=5) == 0
     print("bluffSDK smoke check passed")

@@ -53,7 +53,7 @@ export function runAgent(select: Selector): void {
       send({ type: "action", request_id: message.request_id, action, agent_state: next });
     } else if (message.type === "game_over") {
       send({ type: "done", request_id: message.request_id });
-      rl.close();
+      state = null;
     }
   });
 }
