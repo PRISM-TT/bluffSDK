@@ -34,6 +34,9 @@ helper or updated labels. The 12-team verification repackages the cached CUDA
 image with updated source and these labels, preserving its trained weights.
 
 Build from this directory: `docker build --platform linux/amd64 -t bluff-ml .`
+Dependency downloads use a 300-second network timeout and a persistent BuildKit
+cache. On a slow connection, add `--build-arg UV_HTTP_TIMEOUT=600`; preserve the
+build cache between retries. The timeout does not limit total build duration.
 Use the official digest-based runtime for execution. The repository-root
 `uv run --locked python evaluation/verify_docker.py` builds all images, checks the complete SDK
 lifecycle with CUDA, then runs five randomized four-player games.

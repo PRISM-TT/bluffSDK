@@ -4,14 +4,16 @@ COPY --from=ghcr.io/astral-sh/uv:0.11.28 /uv /uvx /bin/
 WORKDIR /app
 ENV UV_PROJECT_ENVIRONMENT=/app/.venv UV_LINK_MODE=copy
 ARG UV_CONCURRENT_DOWNLOADS=1
+ARG UV_HTTP_TIMEOUT=300
 COPY pyproject.toml uv.lock ./
 RUN --mount=type=bind,from=ml_wheels,target=/wheels \
+    --mount=type=cache,id=bluff-ml-cu124-uv,target=/root/.cache/uv,sharing=locked \
     if [ -f /wheels/SHA256SUMS.json ]; then \
       uv export --locked --no-dev --no-emit-project --output-file /tmp/requirements.txt && \
       uv venv /app/.venv && \
       uv pip sync --python /app/.venv/bin/python --require-hashes --offline --no-index \
         --find-links=/wheels /tmp/requirements.txt; \
-    else uv sync --locked --no-cache --no-dev --no-install-project; fi
+    else uv sync --locked --no-dev --no-install-project; fi
 
 ARG AGENT_RAM_BYTES=1073741824
 ARG AGENT_GPU_BYTES=1073741824
