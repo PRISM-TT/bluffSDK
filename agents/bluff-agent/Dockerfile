@@ -6,8 +6,6 @@ LABEL org.triad-bluff.protocol="1.0" org.triad-bluff.runtime="2" \
       org.triad-bluff.cpu="1" org.triad-bluff.ram-bytes="${AGENT_RAM_BYTES}" \
       org.triad-bluff.scratch-bytes="${AGENT_SCRATCH_BYTES}" \
       org.triad-bluff.gpu="false" org.triad-bluff.gpu-bytes="0"
-COPY requirements.txt ./
-RUN pip install --no-cache-dir -r requirements.txt
 COPY src/ ./src/
 COPY models/ ./models/
 COPY submission.json ./

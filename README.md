@@ -6,9 +6,10 @@ implemented. It imports no organizer code and has no runtime dependency beyond
 Python 3.11.
 
 ```bash
-python tools/check.py
-python tools/check_contract.py
-python src/agent.py
+uv sync --locked
+uv run --locked python tools/check.py
+uv run --locked python tools/check_contract.py
+uv run --locked python src/agent.py
 ```
 
 Read the [rulebook](docs/rulebook.md) for gameplay. The hook is
@@ -35,7 +36,7 @@ tools in `tools/`.
 
 ## Bundled local evaluator
 
-Run `python3 tools/local_match.py --games 3` for protocol self-play without
+Run `uv run --locked python tools/local_match.py --games 3` for protocol self-play without
 a separate evaluator checkout. See [local testing](docs/local-testing.md) for
 baselines, training, validation and snapshot provenance.
 

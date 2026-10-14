@@ -8,4 +8,13 @@ dist/
 build/
 *.egg-info/
 node_modules/
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+*.db
+*.sqlite
+*.sqlite3
+*.log
 .DS_Store

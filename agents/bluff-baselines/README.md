@@ -12,4 +12,4 @@ stdout is SDK JSON lines. The official runtime supplies all isolation flags.
 
 Build: `docker build --build-arg POLICY=heuristic -t bluff-heuristic .`
 For the complete five-image build and real event test, run
-`python evaluation/verify_docker.py` from the repository root.
+`uv run --locked python evaluation/verify_docker.py` from the repository root.

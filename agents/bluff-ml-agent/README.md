@@ -17,7 +17,7 @@ hash, self-test result and inference count. Model weights are loaded from the
 image, not serialized in checkpoints.
 
 Pinned dependency: PyTorch 2.6.0 with CUDA 12.4 from the official PyTorch wheel
-index. Driver compatibility is verified by the real container test. The image
+index, recorded in this fixture's `uv.lock`. Driver compatibility is verified by the real container test. The image
 requests one CPU, 1 GiB RAM, 128 MiB scratch and 1 GiB GPU memory. Exclusive mode
 reserves the physical device; shared mode reserves declared bytes and an agent
 slot alongside other participants. Only the allocated GPU is exposed. Before
@@ -33,7 +33,7 @@ and 1 GiB GPU memory. Existing images must be rebuilt to include the allocator
 helper or updated labels. The 12-team verification repackages the cached CUDA
 image with updated source and these labels, preserving its trained weights.
 
-Build: `docker build --platform linux/amd64 -t bluff-ml .`
+Build from this directory: `docker build --platform linux/amd64 -t bluff-ml .`
 Use the official digest-based runtime for execution. The repository-root
-`python evaluation/verify_docker.py` builds all images, checks the complete SDK
+`uv run --locked python evaluation/verify_docker.py` builds all images, checks the complete SDK
 lifecycle with CUDA, then runs five randomized four-player games.

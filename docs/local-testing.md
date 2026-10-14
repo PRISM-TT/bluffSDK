@@ -6,11 +6,11 @@ filtered observations, simulator, simple opponents and protocol runner. Python
 Run these commands from this repository's root:
 
 ```sh
-python3 tools/local_match.py --games 3
-python3 tools/local_match.py --baseline-only --games 10
-python3 tools/local_match.py --candidate /path/to/submission --games 3
-python3 tools/local_match.py --games 3 --report reports/local.json
-python3 tools/local_match.py --players 8 --decks 8 --games 3
+uv run --locked python tools/local_match.py --games 3
+uv run --locked python tools/local_match.py --baseline-only --games 10
+uv run --locked python tools/local_match.py --candidate /path/to/submission --games 3
+uv run --locked python tools/local_match.py --games 3 --report reports/local.json
+uv run --locked python tools/local_match.py --players 8 --decks 8 --games 3
 ```
 
 Default matches launch an independent instance of the candidate in every seat;
@@ -41,9 +41,9 @@ The directory is outside `src/` and is not copied by the submission Dockerfile.
 Organizers can refresh and verify the allowlisted snapshot with:
 
 ```sh
-python3 tools/vendor_local_evaluator.py /path/to/Bluff
-python3 tools/vendor_local_evaluator.py /path/to/Bluff --check
-python3 -m unittest discover -s tests -p test_local_evaluator.py
+uv run --locked python tools/vendor_local_evaluator.py /path/to/Bluff
+uv run --locked python tools/vendor_local_evaluator.py /path/to/Bluff --check
+uv run --locked python -m unittest discover -s tests -p test_local_evaluator.py
 ```
 
 Refresh both the SDK and its derived benchmark repo from the same clean upstream

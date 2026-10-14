@@ -95,9 +95,24 @@ model cannot fit; they should not silently bypass the declared budget.
 ## Templates and build commands
 
 Use Dockerfile.cpu (also the default Dockerfile) for algorithmic or CPU ML
-agents. Use Dockerfile.gpu for GPU agents, with pinned ML dependencies in
-requirements.txt and real weights in models/. Pin base image digests and all
-dependency versions for reproducible builds. Templates do not provide weights.
+agents. Use Dockerfile.gpu for GPU agents, with pinned ML dependencies declared
+in `pyproject.toml` and locked in `uv.lock`; keep real weights in models/. Pin
+base image digests and dependency versions for reproducible builds. Templates
+do not provide weights.
+
+The dependency builder copies uv from the pinned
+`ghcr.io/astral-sh/uv:0.11.28` image and runs `uv sync --locked` while building.
+For builds on an offline Docker host, preload that image and the
+`python:3.11-slim` base image while online. Any newly declared dependencies
+also need to be available to the builder from its local uv cache or an
+available package index. The final image copies the already-built environment;
+it does not run uv or resolve dependencies at participant runtime, where
+network access is disabled.
+
+```sh
+docker pull ghcr.io/astral-sh/uv:0.11.28
+docker pull python:3.11-slim
+```
 
 ```sh
 docker build --platform linux/amd64 -f Dockerfile.cpu -t YOUR_REGISTRY/YOUR_TEAM:submission .
@@ -128,11 +143,10 @@ ENTRYPOINT, not a participant-provided host command.
 
 ## Preflight on organizer tooling
 
-After pulling the digest, from the workspace root:
+After pulling the digest, from the Bluff organizer checkout:
 
 ```powershell
-$env:PYTHONPATH="Bluff/src"
-python -m triad_bluff.image_check YOUR_REGISTRY/YOUR_TEAM@sha256:FULL_DIGEST --players 4 --decks 1
+uv run --project /path/to/Bluff --locked uv run --locked python -m triad_bluff.image_check YOUR_REGISTRY/YOUR_TEAM@sha256:FULL_DIGEST --players 4 --decks 1
 ```
 
 For GPU preflight additionally supply `--gpu-device GPU-UUID --gpu-memory BYTES`
@@ -158,5 +172,5 @@ failures abort the attempt without accepting a score; an operator may resume.
 
 The complete submission and final image must each fit 1.5 GiB. Check Git-selected
 source/assets and the built image using
-`python tools/check_submission_size.py --revision HEAD --image YOUR_IMAGE`.
+`uv run --locked python tools/check_submission_size.py --revision HEAD --image YOUR_IMAGE`.
 See [resource limits](resource-limits.md) for ignore rules, Git LFS, and exact bytes.
