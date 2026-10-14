@@ -1,6 +1,6 @@
 FROM python:3.11-slim
 WORKDIR /app
-ARG AGENT_RAM_BYTES=2147483648
+ARG AGENT_RAM_BYTES=1073741824
 ARG AGENT_GPU_BYTES=1073741824
 LABEL org.triad-bluff.protocol="1.0" org.triad-bluff.runtime="2" \
       org.triad-bluff.cpu="1" org.triad-bluff.ram-bytes="${AGENT_RAM_BYTES}" \

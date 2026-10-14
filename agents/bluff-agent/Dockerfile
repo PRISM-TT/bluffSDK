@@ -1,5 +1,5 @@
 FROM python:3.11-slim
-ARG AGENT_RAM_BYTES=4294967296
+ARG AGENT_RAM_BYTES=1073741824
 ARG AGENT_SCRATCH_BYTES=1073741824
 WORKDIR /app
 LABEL org.triad-bluff.protocol="1.0" org.triad-bluff.runtime="2" \

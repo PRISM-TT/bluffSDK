@@ -344,7 +344,37 @@ def main() -> None:
     if args.save:
         base = f"results_{args.mode}_{n}g_seed{seed0}"
         means = {t: pts[t] / n for t in teams}
-        ranks = {t: 1 + sum(1 for x in teams if means[x] > means[t]) for t in teams}
+        tiers = []
+        for team in sorted(teams, key=lambda t: (-means[t], t)):
+            if not tiers or means[team] != means[tiers[-1][0]]:
+                tiers.append([team])
+            else:
+                tiers[-1].append(team)
+
+        def victories_against(team, opponents):
+            return sum(
+                1
+                for game in games_rec
+                for opponent in opponents
+                if game["results"][team]["points"] > game["results"][opponent]["points"]
+            )
+
+        ranked = []
+        for index, tier in enumerate(tiers):
+            if len(tier) > 1:
+                if index == 0:
+                    reference_tier = tiers[1] if len(tiers) > 1 else []
+                else:
+                    reference_tier = [ranked[-1]]
+                tier.sort(
+                    key=lambda team: (
+                        -victories_against(team, reference_tier),
+                        -wins[team],
+                        team,
+                    )
+                )
+            ranked.extend(tier)
+        ranks = {team: index + 1 for index, team in enumerate(ranked)}
         standings = [
             {
                 "rank": ranks[t],
